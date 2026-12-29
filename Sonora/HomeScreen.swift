@@ -125,7 +125,7 @@ struct LibraryScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 Text("Your Library").font(.system(size: 29, weight: .bold, design: .rounded)).foregroundStyle(SonoraPalette.primaryText)
-                ForEach(["Playlists", "Albums", "Artists", "Songs", "Favorites"]) { item in
+                ForEach(["Playlists", "Albums", "Artists", "Songs", "Favorites"], id: \.self) { item in
                     HStack(spacing: 14) {
                         RoundedRectangle(cornerRadius: 10).fill(SonoraPalette.elevated).frame(width: 48, height: 48)
                             .overlay(Image(systemName: icon(for: item)).foregroundStyle(SonoraPalette.accent))
